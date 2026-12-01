@@ -3,8 +3,8 @@ extends CharacterBody3D
 
 
 func _physics_process(_delta: float) -> void:
-	var direcciones: Vector3
-	direcciones.x = Input.get_axis("move_left","move_right") 
-	velocity.x = direcciones.x * speed
+	var direction: Vector3
+	direction.x = Input.get_axis("move_left","move_right") 
+	velocity.x = direction.x * speed
 	
 	move_and_slide() 
