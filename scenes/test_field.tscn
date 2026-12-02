@@ -3,42 +3,46 @@
 [ext_resource type="Script" uid="uid://diubr23y1uqwf" path="res://scripts/char_movement.gd" id="1_2iyhb"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7lx67"]
-size = Vector3(3.14563, 1, 1)
+size = Vector3(3.14563, 0.36486816, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4gwhn"]
-size = Vector3(3.1418762, 1, 1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_2iyhb"]
+size = Vector3(3.139923, 0.35766602, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_rqmgu"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hig8t"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7lx67"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c8cm0"]
+height = 1.9233398
 
 [node name="TestField" type="Node3D" unique_id=1812876264]
 
 [node name="Node3D" type="StaticBody3D" parent="." unique_id=643543847]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1442513798]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.072815, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.072815, 0.31756592, 0)
 mesh = SubResource("BoxMesh_7lx67")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D" unique_id=937294777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.070116, 0, 0)
-shape = SubResource("BoxShape3D_4gwhn")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0745258, 0.32019043, 0)
+shape = SubResource("BoxShape3D_2iyhb")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1470243803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4506733, 0)
 script = ExtResource("1_2iyhb")
+speed = 500.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1479621300]
-transform = Transform3D(0.4557755, 0, 0, 0, 0.4207386, 0, 0, 0, 0.4557755, -2.2872472, 0.88485086, -0.00126791)
-mesh = SubResource("CapsuleMesh_rqmgu")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1006705038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08338022, 0)
+mesh = SubResource("CapsuleMesh_hig8t")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=837623790]
-transform = Transform3D(0.4669357, 0, 0, 0, 0.4669357, 0, 0, 0, 0.4669357, -2.296962, 0.8448664, -0.00019663572)
-shape = SubResource("CapsuleShape3D_7lx67")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1620096990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038330078, 0)
+shape = SubResource("CapsuleShape3D_c8cm0")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=773957583]
-transform = Transform3D(1.4586439, 0, 0, 0, 1, 0, 0, 0, 1, -1.0772103, 0.9148867, 2.0023108)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.730931, 3.8496006, 6.812916)
 fov = 108.1
 near = 0.11
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=629833539]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1489179, 0.7986965, 1.8803182)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0635366, 2.680606, 6.317427)
