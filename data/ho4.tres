@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://usi0dupilgho"]
+
+[ext_resource type="Script" uid="uid://dnqfrmyymw75u" path="res://scripts/char_data.gd" id="1_aur3y"]
+[ext_resource type="Script" uid="uid://bwcr4thbea5sv" path="res://scripts/base_stats.gd" id="1_gcgty"]
+
+[sub_resource type="Resource" id="Resource_brnu4"]
+script = ExtResource("1_gcgty")
+metadata/_custom_type_script = "uid://bwcr4thbea5sv"
+
+[resource]
+script = ExtResource("1_aur3y")
+name = "H04 & Pr1me"
+author = "SuperHex"
+main_color = Color(0.29924282, 0.5084131, 0.9903237, 1)
+base_stats = SubResource("Resource_brnu4")
+metadata/_custom_type_script = "uid://dnqfrmyymw75u"

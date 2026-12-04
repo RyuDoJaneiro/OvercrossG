@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://c04at8tnevmjo"]
+
+[ext_resource type="Script" uid="uid://dnqfrmyymw75u" path="res://scripts/char_data.gd" id="1_anwxb"]
+[ext_resource type="Script" uid="uid://bwcr4thbea5sv" path="res://scripts/base_stats.gd" id="1_aor0n"]
+
+[sub_resource type="Resource" id="Resource_aor0n"]
+script = ExtResource("1_aor0n")
+jump_force = 5.0
+metadata/_custom_type_script = "uid://bwcr4thbea5sv"
+
+[resource]
+script = ExtResource("1_anwxb")
+name = "Tinman"
+author = "River"
+universe = "Unraveled Reality"
+main_color = Color(0.5019608, 0, 0.1254902, 1)
+second_color = Color(0.9764706, 0.9647059, 0.93333334, 1)
+base_stats = SubResource("Resource_aor0n")
+metadata/_custom_type_script = "uid://dnqfrmyymw75u"
