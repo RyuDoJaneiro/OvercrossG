@@ -4,6 +4,5 @@ enum STAT
 {
 	WEIGHT,
 	JUMP_FORCE,
-	JUMP_LIMIT,
-	
+	MAX_JUMPS
 }
