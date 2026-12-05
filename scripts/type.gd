@@ -3,6 +3,8 @@ class_name Type
 enum STAT
 {
 	WEIGHT,
-	JUMP_FORCE,
-	MAX_JUMPS
+	MAX_JUMP_FORCE,
+	MAX_JUMPS,
+	WALK_SPEED,
+	RUN_SPEED
 }

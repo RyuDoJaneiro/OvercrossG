@@ -3,10 +3,11 @@ extends CharacterBody3D
 @export var character_data: CharacterData
 var combat_stats: CombatStats
 
-@export var speed: float = 300.0
-@export var gravity: float = 9.8
+@export var speed: float = 200.0 # This needs to be global.
+@export var gravity: float = 9.8 # This needs to be global.
 var jumps_left: int = 0
-var coyote_time: float = 0.3
+var jump_cut_multiplier: float = 0.5
+var coyote_time: float = 0.2
 var coyote_timer: float = 0.0
 
 @export var debug_text0: Label
@@ -20,8 +21,13 @@ func _physics_process(delta: float) -> void:
 	
 	var direction: Vector3
 	direction.x = Input.get_axis("move_left","move_right") 
-	velocity.x = direction.x * speed * delta
 	
+	# Handle run and walk input.
+	if Input.is_action_pressed("run"):
+		velocity.x = direction.x * (speed * combat_stats.get_stat(Type.STAT.RUN_SPEED)) * delta 
+	else:
+		velocity.x = direction.x * (speed * combat_stats.get_stat(Type.STAT.WALK_SPEED)) * delta
+		
 	# Add gravity.
 	if not is_on_floor():
 		coyote_timer -= delta
@@ -39,12 +45,15 @@ func _physics_process(delta: float) -> void:
 	# Handle jump input
 	if Input.is_action_just_pressed("jump"):
 		if coyote_timer > 0.0:
-			velocity.y = combat_stats.get_stat(Type.STAT.JUMP_FORCE)
+			velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE)
 			coyote_timer = 0.0
 			jumps_left -= 1
 		elif jumps_left > 0:
-			velocity.y = combat_stats.get_stat(Type.STAT.JUMP_FORCE)
+			velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE) / 2
 			jumps_left -= 1
+	
+	if Input.is_action_just_released("jump") and velocity.y > 0.0 and jumps_left >= combat_stats.get_stat(Type.STAT.MAX_JUMPS) - 1:
+		velocity.y *= jump_cut_multiplier
 	
 	rotate_char()
 	move_and_slide()
