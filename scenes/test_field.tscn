@@ -1,26 +1,12 @@
 [gd_scene format=3 uid="uid://doasd4u5u1vvh"]
 
-[ext_resource type="Script" uid="uid://diubr23y1uqwf" path="res://scripts/movement_manager.gd" id="1_2iyhb"]
-[ext_resource type="Script" uid="uid://008dlosetxx6" path="res://scripts/skill_manager.gd" id="2_osfh1"]
-[ext_resource type="Resource" uid="uid://ko7u00mlyymu" path="res://data/akai/akai.tres" id="2_wtn2h"]
-[ext_resource type="Script" uid="uid://ckjilu52tyqdd" path="res://scenes/character_manager.gd" id="3_xwt66"]
-[ext_resource type="Script" uid="uid://3qfhg614s1qi" path="res://data/akai/moves/akai_normal.gd" id="5_7itsv"]
+[ext_resource type="PackedScene" uid="uid://bwro0ktjvpn62" path="res://scenes/akai.tscn" id="1_705ev"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7lx67"]
 size = Vector3(4.5, 0.365, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2iyhb"]
 size = Vector3(4.5, 0.358, 1)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_30hhg"]
-radius = 0.7
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_hig8t"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c8cm0"]
-height = 1.9233398
-
-[sub_resource type="BoxMesh" id="BoxMesh_rggsx"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_k4yke"]
 size = Vector3(5, 0.5, 1)
@@ -39,50 +25,8 @@ mesh = SubResource("BoxMesh_7lx67")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=937294777]
 shape = SubResource("BoxShape3D_2iyhb")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1470243803]
+[node name="Akai" parent="." unique_id=2010864408 instance=ExtResource("1_705ev")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4506733, 0)
-
-[node name="CharacterManager" type="Node" parent="CharacterBody3D" unique_id=1518695983 node_paths=PackedStringArray("char_body", "movement_manager", "skill_manager", "debug_container")]
-script = ExtResource("3_xwt66")
-char_body = NodePath("..")
-char_data = ExtResource("2_wtn2h")
-movement_manager = NodePath("../MovementManager")
-skill_manager = NodePath("../SkillManager")
-debug_container = NodePath("../../CanvasLayer/Container/VBoxContainer")
-
-[node name="MovementManager" type="Node" parent="CharacterBody3D" unique_id=1265741201]
-script = ExtResource("1_2iyhb")
-
-[node name="SkillManager" type="Node3D" parent="CharacterBody3D" unique_id=1717755773 node_paths=PackedStringArray("skills")]
-script = ExtResource("2_osfh1")
-skills = {
-0: NodePath("Normal")
-}
-
-[node name="Normal" type="Area3D" parent="CharacterBody3D/SkillManager" unique_id=1886845044 node_paths=PackedStringArray("hitbox", "control")]
-script = ExtResource("5_7itsv")
-hitbox = NodePath("CollisionShape3D")
-control = NodePath("../../../CanvasLayer/Container/Label")
-input_action = &"normal"
-skill_time = 3.0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/SkillManager/Normal" unique_id=244241037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95847464, 0, 0)
-shape = SubResource("SphereShape3D_30hhg")
-disabled = true
-debug_color = Color(1, 0, 0.039215688, 1)
-
-[node name="ProvisionalBody" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1006705038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08338022, 0)
-mesh = SubResource("CapsuleMesh_hig8t")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1620096990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038330078, 0)
-shape = SubResource("CapsuleShape3D_c8cm0")
-
-[node name="ProvisionalEyes" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1940116464]
-transform = Transform3D(0.56210315, 0, 0, 0, 0.4992566, 0, 0, 0, 0.7542743, 0.3390052, 0.48981524, 0)
-mesh = SubResource("BoxMesh_rggsx")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=773957583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.656, 12.955202)
@@ -125,3 +69,8 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 50
+
+[node name="Akai2" parent="." unique_id=749303893 instance=ExtResource("1_705ev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9038014, 3.4916615, 0)
+can_move = false
+can_use_skill = false

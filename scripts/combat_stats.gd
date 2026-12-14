@@ -2,6 +2,7 @@ extends RefCounted
 class_name CombatStats
 
 var base_stats: BaseStats
+var percentage: float = 0.0
 var modifiers: Array[StatModifier] = []
 
 func _init(stats: BaseStats) -> void:

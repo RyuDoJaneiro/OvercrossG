@@ -1,12 +1,12 @@
 # This scripts controls the character's walk, run, jump, and gravity.
-# TODO: Input Buffering, apply force to horizontal jumps.
+# TODO: Input Buffering, apply force to horizontal jumps, replace global stats.
 
 extends Node
 class_name MovementManager
 
 var char_body: CharacterBody3D
 var combat_stats: CombatStats
-var can_jump: bool = true
+var can_move: bool = true
 
 @export var speed: float = 200.0 # This needs to be global.
 @export var gravity: float = 9.8 # This needs to be global.
@@ -15,15 +15,16 @@ var jump_cut_multiplier: float = 0.5
 var coyote_time: float = 0.2
 var coyote_timer: float = 0.0
 
-func setup(body: CharacterBody3D, data: CharacterData, ) -> void:
+func setup(body: CharacterBody3D, data: CombatStats) -> void:
 	char_body = body
-	combat_stats = CombatStats.new(data.base_stats)
+	combat_stats = data
 
 func physics_update(delta: float) -> void:
 	var direction: Vector3
 	
-	if can_jump == true:
-		direction.x = Input.get_axis("move_left","move_right") 
+	if not can_move == true:
+		direction.x = Input.get_axis("move_left","move_right")
+		rotate_char()
 	
 	# Handle run and walk input.
 	if Input.is_action_pressed("run"):
@@ -46,7 +47,7 @@ func physics_update(delta: float) -> void:
 		jumps_left = combat_stats.get_stat(Type.STAT.MAX_JUMPS)
 	
 	# Handle jump input
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") and can_move == true:
 		if coyote_timer > 0.0:
 			char_body.velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE)
 			coyote_timer = 0.0
@@ -58,7 +59,6 @@ func physics_update(delta: float) -> void:
 	if Input.is_action_just_released("jump") and char_body.velocity.y > 0.0 and jumps_left >= combat_stats.get_stat(Type.STAT.MAX_JUMPS) - 1:
 		char_body.velocity.y *= jump_cut_multiplier
 	
-	rotate_char()
 	char_body.move_and_slide()
 
 func rotate_char() -> void:

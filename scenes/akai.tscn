@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bwro0ktjvpn62"]
+
+[ext_resource type="Script" uid="uid://ckjilu52tyqdd" path="res://scripts/character_manager.gd" id="1_f3gbj"]
+[ext_resource type="Script" uid="uid://diubr23y1uqwf" path="res://scripts/movement_manager.gd" id="2_0slgo"]
+[ext_resource type="Resource" uid="uid://ko7u00mlyymu" path="res://data/akai/akai.tres" id="2_uxec7"]
+[ext_resource type="Script" uid="uid://008dlosetxx6" path="res://scripts/skill_manager.gd" id="3_uxec7"]
+[ext_resource type="Script" uid="uid://3qfhg614s1qi" path="res://data/akai/moves/akai_normal.gd" id="4_50xdq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_30hhg"]
+radius = 0.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hig8t"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c8cm0"]
+height = 1.9233398
+
+[sub_resource type="BoxMesh" id="BoxMesh_rggsx"]
+
+[node name="Akai" type="CharacterBody3D" unique_id=2010864408 node_paths=PackedStringArray("movement_manager", "skill_manager")]
+script = ExtResource("1_f3gbj")
+char_data = ExtResource("2_uxec7")
+movement_manager = NodePath("MovementManager")
+skill_manager = NodePath("SkillManager")
+
+[node name="MovementManager" type="Node" parent="." unique_id=1435742002]
+script = ExtResource("2_0slgo")
+
+[node name="SkillManager" type="Node3D" parent="." unique_id=605949417 node_paths=PackedStringArray("skills")]
+script = ExtResource("3_uxec7")
+skills = {
+0: NodePath("Normal")
+}
+
+[node name="Normal" type="Area3D" parent="SkillManager" unique_id=35318519 node_paths=PackedStringArray("hitbox", "area")]
+script = ExtResource("4_50xdq")
+hitbox = NodePath("CollisionShape3D")
+area = NodePath(".")
+input_action = &"normal"
+skill_time = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SkillManager/Normal" unique_id=1627389864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95847464, 0, 0)
+shape = SubResource("SphereShape3D_30hhg")
+disabled = true
+debug_color = Color(1, 0, 0.039215688, 1)
+
+[node name="ProvisionalBody" type="MeshInstance3D" parent="." unique_id=1116793472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08338022, 0)
+mesh = SubResource("CapsuleMesh_hig8t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=936264661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038330078, 0)
+shape = SubResource("CapsuleShape3D_c8cm0")
+
+[node name="ProvisionalEyes" type="MeshInstance3D" parent="." unique_id=2082221572]
+transform = Transform3D(0.56210315, 0, 0, 0, 0.4992566, 0, 0, 0, 0.7542743, 0.3390052, 0.48981524, 0)
+mesh = SubResource("BoxMesh_rggsx")
