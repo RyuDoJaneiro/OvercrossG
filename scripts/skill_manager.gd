@@ -17,9 +17,9 @@ func physics_update(delta: float) -> void:
 			skill.execute()
 
 
-func blocks_movement() -> bool:
+func char_can_move() -> bool:
 	for skill in skills.values():
-		if skill.blocks_movement():
-			return true
+		if skill.char_can_move():
+			return false
 	
-	return false
+	return true

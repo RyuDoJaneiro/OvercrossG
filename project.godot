@@ -59,6 +59,14 @@ normal={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Player1"
+3d_physics/layer_2="Player2"
+3d_physics/layer_3="Player3"
+3d_physics/layer_4="Player4"
+3d_physics/layer_5="Terrain"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

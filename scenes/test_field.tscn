@@ -18,6 +18,7 @@ size = Vector3(5, 0.5, 1)
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=643543847]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+collision_layer = 16
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1442513798]
 mesh = SubResource("BoxMesh_7lx67")
@@ -47,6 +48,13 @@ mesh = SubResource("BoxMesh_k4yke")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=1611780576]
 shape = SubResource("BoxShape3D_n7prt")
 
+[node name="Akai2" parent="." unique_id=749303893 instance=ExtResource("1_705ev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9038014, 3.4916615, 0)
+collision_layer = 2
+collision_mask = 29
+can_move = false
+can_use_skill = false
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=182838845]
 
 [node name="Container" type="Control" parent="CanvasLayer" unique_id=413059072]
@@ -69,8 +77,3 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 50
-
-[node name="Akai2" parent="." unique_id=749303893 instance=ExtResource("1_705ev")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9038014, 3.4916615, 0)
-can_move = false
-can_use_skill = false

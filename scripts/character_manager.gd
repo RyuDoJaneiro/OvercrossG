@@ -24,7 +24,9 @@ func _physics_process(delta: float) -> void:
 	
 	if can_use_skill == true:
 		skill_manager.physics_update(delta)
-		movement_manager.can_move = skill_manager.blocks_movement()
+		can_move = skill_manager.char_can_move()
+	
+	movement_manager.can_move = can_move
 
 func take_damage(damage: float) -> void:
 	combat_data.percentage += damage

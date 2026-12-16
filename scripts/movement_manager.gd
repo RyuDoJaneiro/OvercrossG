@@ -6,7 +6,7 @@ class_name MovementManager
 
 var char_body: CharacterBody3D
 var combat_stats: CombatStats
-var can_move: bool = true
+@export var can_move: bool = true
 
 @export var speed: float = 200.0 # This needs to be global.
 @export var gravity: float = 9.8 # This needs to be global.
@@ -14,6 +14,8 @@ var jumps_left: int = 0
 var jump_cut_multiplier: float = 0.5
 var coyote_time: float = 0.2
 var coyote_timer: float = 0.0
+@export var jump_buffer_time: float = 0.15
+var jump_buffer_timer: float = 0.0
 
 func setup(body: CharacterBody3D, data: CombatStats) -> void:
 	char_body = body
@@ -22,7 +24,7 @@ func setup(body: CharacterBody3D, data: CombatStats) -> void:
 func physics_update(delta: float) -> void:
 	var direction: Vector3
 	
-	if not can_move == true:
+	if can_move == true:
 		direction.x = Input.get_axis("move_left","move_right")
 		rotate_char()
 	
@@ -46,14 +48,21 @@ func physics_update(delta: float) -> void:
 		coyote_timer = coyote_time
 		jumps_left = combat_stats.get_stat(Type.STAT.MAX_JUMPS)
 	
+	if jump_buffer_time > 0.0:
+		jump_buffer_timer -= delta
+	
 	# Handle jump input
 	if Input.is_action_just_pressed("jump") and can_move == true:
+		jump_buffer_timer = jump_buffer_time
+	
+	if jump_buffer_timer > 0.0:
 		if coyote_timer > 0.0:
 			char_body.velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE)
 			coyote_timer = 0.0
 			jumps_left -= 1
 		elif jumps_left > 0:
 			char_body.velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE) / 2
+			jump_buffer_timer = 0.0
 			jumps_left -= 1
 	
 	if Input.is_action_just_released("jump") and char_body.velocity.y > 0.0 and jumps_left >= combat_stats.get_stat(Type.STAT.MAX_JUMPS) - 1:
