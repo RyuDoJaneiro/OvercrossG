@@ -48,7 +48,7 @@ func physics_update(delta: float) -> void:
 		coyote_timer = coyote_time
 		jumps_left = combat_stats.get_stat(Type.STAT.MAX_JUMPS)
 	
-	if jump_buffer_time > 0.0:
+	if jump_buffer_timer > 0.0:
 		jump_buffer_timer -= delta
 	
 	# Handle jump input
@@ -60,10 +60,11 @@ func physics_update(delta: float) -> void:
 			char_body.velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE)
 			coyote_timer = 0.0
 			jumps_left -= 1
+			jump_buffer_timer = 0.0
 		elif jumps_left > 0:
 			char_body.velocity.y = combat_stats.get_stat(Type.STAT.MAX_JUMP_FORCE) / 2
-			jump_buffer_timer = 0.0
 			jumps_left -= 1
+			jump_buffer_timer = 0.0
 	
 	if Input.is_action_just_released("jump") and char_body.velocity.y > 0.0 and jumps_left >= combat_stats.get_stat(Type.STAT.MAX_JUMPS) - 1:
 		char_body.velocity.y *= jump_cut_multiplier

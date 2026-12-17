@@ -16,7 +16,7 @@ func physics_update(delta: float) -> void:
 	if skill_timer > 0.0:
 		skill_timer -= delta
 	
-	if is_equal_approx(skill_timer, 0.3):
+	if is_equal_approx(skill_timer, 0.2):
 		hitbox.disabled = true
 		print("Ataque realizado con exito")
 
@@ -27,3 +27,4 @@ func _on_area_entered(body: Node3D) -> void:
 	print(body.name)
 	if body is CharacterManager:
 		body.take_damage(1.0)
+	print("daño realizado %s" % body.combat_data.percentage)

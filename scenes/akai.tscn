@@ -33,9 +33,10 @@ skills = {
 }
 
 [node name="Normal" type="Area3D" parent="SkillManager" unique_id=35318519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4330299, 0, 0)
 script = ExtResource("4_50xdq")
 input_action = &"normal"
-skill_time = 3.0
+skill_time = 0.4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SkillManager/Normal" unique_id=1627389864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95847464, 0, 0)

@@ -30,4 +30,3 @@ func _physics_process(delta: float) -> void:
 
 func take_damage(damage: float) -> void:
 	combat_data.percentage += damage
-	print(combat_data.percentage)

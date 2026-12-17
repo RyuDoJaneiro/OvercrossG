@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://doasd4u5u1vvh"]
 
 [ext_resource type="PackedScene" uid="uid://bwro0ktjvpn62" path="res://scenes/akai.tscn" id="1_705ev"]
+[ext_resource type="Script" uid="uid://b3jcbrg43pgpn" path="res://scripts/hud_manager.gd" id="2_osfh1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7lx67"]
 size = Vector3(4.5, 0.365, 1)
@@ -16,9 +17,17 @@ size = Vector3(5, 0.5, 1)
 
 [node name="TestField" type="Node3D" unique_id=1812876264]
 
+[node name="HUDManager" type="Node" parent="." unique_id=1284097384 node_paths=PackedStringArray("player1", "player2", "label1", "label2")]
+script = ExtResource("2_osfh1")
+player1 = NodePath("../Akai")
+player2 = NodePath("../Akai2")
+label1 = NodePath("../CanvasLayer/Container/PlayerHUD/Label")
+label2 = NodePath("../CanvasLayer/Container/PlayerHUD/Label2")
+
 [node name="Ground" type="StaticBody3D" parent="." unique_id=643543847]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 collision_layer = 16
+collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1442513798]
 mesh = SubResource("BoxMesh_7lx67")
@@ -41,6 +50,8 @@ omni_attenuation = 0.406
 
 [node name="Platform" type="StaticBody3D" parent="." unique_id=1499696349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.836541, 3.2184644, 0)
+collision_layer = 16
+collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=1391707499]
 mesh = SubResource("BoxMesh_k4yke")
@@ -59,12 +70,13 @@ can_use_skill = false
 
 [node name="Container" type="Control" parent="CanvasLayer" unique_id=413059072]
 layout_mode = 3
-anchor_right = 0.109000005
-anchor_bottom = 0.178
-offset_right = 248.71999
-offset_bottom = 225.76
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Container" unique_id=1114042152]
+[node name="Debug" type="VBoxContainer" parent="CanvasLayer/Container" unique_id=1114042152]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,8 +84,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Container" unique_id=767968293]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 50
+[node name="PlayerHUD" type="HBoxContainer" parent="CanvasLayer/Container" unique_id=524513428]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.69500005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.39996338
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Container/PlayerHUD" unique_id=851970521]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "0%"
+
+[node name="Label2" type="Label" parent="CanvasLayer/Container/PlayerHUD" unique_id=1384432840]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "0%"

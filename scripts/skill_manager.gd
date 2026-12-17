@@ -8,6 +8,9 @@ var char_body: CharacterBody3D
 
 func setup(body: CharacterBody3D) -> void:
 	char_body = body
+	
+	for skill in skills.values():
+		skill.setup(body)
 
 func physics_update(delta: float) -> void:
 	for skill in skills.values():
